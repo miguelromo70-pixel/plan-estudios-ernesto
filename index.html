@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan de aprendizaje personalizado para Ernesto L. Pérez. De cero a desarrollador full-stack con dominio de IA en 14 meses.">
+  <title>Ruta de aprendizaje · Ernesto L. Pérez</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Sistema 2026
+       ========================================================= */
+    :root {
+      /* Modo claro */
+      --bg: #fafaf9;
+      --bg-subtle: #f4f4f2;
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --surface-overlay: rgba(255, 255, 255, 0.7);
+      --border: #e8e7e3;
+      --border-strong: #d4d3cd;
+      --border-focus: #3b3b3a;
+
+      --text: #1a1a19;
+      --text-soft: #4a4a48;
+      --text-muted: #76766f;
+      --text-dim: #a1a09a;
+
+      --accent: #5b5fc7;
+      --accent-soft: #eef0fe;
+      --accent-text: #ffffff;
+
+      --success: #4a7c4a;
+      --success-soft: #ecf2ec;
+
+      --warning: #b88940;
+      --warning-soft: #fbf3e6;
+
+      /* Etapas — paleta sofisticada y armónica */
+      --stage-1: #7c6db3;
+      --stage-1-soft: #f1eff7;
+      --stage-2: #3d8a8a;
+      --stage-2-soft: #ebf3f3;
+      --stage-3: #3a6ea5;
+      --stage-3-soft: #ecf1f7;
+      --stage-4: #b88940;
+      --stage-4-soft: #f8f1e4;
+      --stage-5: #c46a5a;
+      --stage-5-soft: #f8ebe8;
+
+      --shadow-xs: 0 1px 2px rgba(15, 15, 14, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 15, 14, 0.06), 0 1px 2px rgba(15, 15, 14, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 15, 14, 0.05), 0 2px 4px rgba(15, 15, 14, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 15, 14, 0.08), 0 4px 8px rgba(15, 15, 14, 0.04);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-2xl: 28px;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-8: 3rem;
+      --space-10: 4rem;
+      --space-12: 6rem;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', monospace;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+      --duration-fast: 150ms;
+      --duration-base: 250ms;
+      --duration-slow: 400ms;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d0d0c;
+      --bg-subtle: #131312;
+      --surface: #18181a;
+      --surface-elevated: #1e1e20;
+      --surface-overlay: rgba(24, 24, 26, 0.7);
+      --border: #28282b;
+      --border-strong: #3a3a3d;
+      --border-focus: #e8e7e3;
+
+      --text: #f5f5f3;
+      --text-soft: #c8c7c1;
+      --text-muted: #94938c;
+      --text-dim: #6b6a64;
+
+      --accent: #8b8fff;
+      --accent-soft: rgba(139, 143, 255, 0.12);
+      --accent-text: #0d0d0c;
+
+      --success: #8db58d;
+      --success-soft: rgba(141, 181, 141, 0.12);
+
+      --warning: #d4a960;
+      --warning-soft: rgba(212, 169, 96, 0.12);
+
+      --stage-1: #a094d5;
+      --stage-1-soft: rgba(160, 148, 213, 0.12);
+      --stage-2: #6cb5b5;
+      --stage-2-soft: rgba(108, 181, 181, 0.12);
+      --stage-3: #6c9cd0;
+      --stage-3-soft: rgba(108, 156, 208, 0.12);
+      --stage-4: #d4a960;
+      --stage-4-soft: rgba(212, 169, 96, 0.12);
+      --stage-5: #e08a78;
+      --stage-5-soft: rgba(224, 138, 120, 0.12);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Respeto absoluto a preferencias de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* =========================================================
+       RESET Y BASE
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      letter-spacing: -0.011em;
+      transition: background-color var(--duration-base) var(--ease-out),
+                  color var(--duration-base) var(--ease-out);
+    }
+
+    /* Fondo con textura sutil — gradiente radial muy suave */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, var(--accent-soft), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, var(--stage-3-soft), transparent 70%);
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    *:focus { outline: none; }
+    *:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--duration-fast) var(--ease-out);
+    }
+    a:hover { border-bottom-color: var(--accent); }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      padding: 0.625rem 1rem;
+      border-radius: var(--radius-md);
+      transition: background-color var(--duration-fast) var(--ease-out),
+                  border-color var(--duration-fast) var(--ease-out),
+                  transform var(--duration-fast) var(--ease-out),
+                  box-shadow var(--duration-fast) var(--ease-out);
+      min-height: 40px;
+      letter-spacing: -0.011em;
+    }
+    button:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+    button:disabled:hover {
+      background-color: var(--surface);
+      border-color: var(--border);
+    }
+
+    /* =========================================================
+       LAYOUT
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-5);
+    }
+
+    section { padding: var(--space-10) 0; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text);
+      letter-spacing: -0.022em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(1.625rem, 4vw, 2.25rem);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+      letter-spacing: -0.028em;
+    }
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+    h4 {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: var(--space-3);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.0625rem;
+      max-width: 60ch;
+      margin-bottom: var(--space-6);
+    }
+
+    /* =========================================================
+       REVEAL ANIMATIONS (scroll-triggered, una vez, sutil)
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--duration-slow) var(--ease-out),
+                  transform var(--duration-slow) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       NAV STICKY
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface-overlay);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--duration-base) var(--ease-out);
+    }
+    .topbar.is-scrolled {
+      border-bottom-color: var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      height: 64px;
+      padding: 0 var(--space-5);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--stage-1), var(--stage-3));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+      font-size: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .topbar-progress {
+      display: none;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+    @media (min-width: 640px) {
+      .topbar-progress { display: flex; }
+    }
+
+    .topbar-progress-bar {
+      width: 100px;
+      height: 4px;
+      background-color: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .topbar-progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 999px;
+      transition: width var(--duration-slow) var(--ease-out);
+      width: 0%;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+      border-radius: 999px;
+    }
+    .theme-toggle-icon {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+    }
+    .theme-toggle-text { display: none; }
+    @media (min-width: 480px) {
+      .theme-toggle-text { display: inline; }
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      padding: var(--space-12) 0 var(--space-10);
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.375rem 0.875rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-bottom: var(--space-5);
+      box-shadow: var(--shadow-xs);
+    }
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.75rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: var(--space-4);
+      max-width: 18ch;
+    }
+    .hero h1 .accent-text {
+      color: var(--text-muted);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.0625rem, 2vw, 1.25rem);
+      color: var(--text-soft);
+      max-width: 56ch;
+      margin-bottom: var(--space-6);
+      line-height: 1.5;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: var(--space-5);
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+    .hero-meta-item { display: flex; align-items: center; gap: var(--space-2); }
+    .hero-meta-item strong { color: var(--text); font-weight: 600; }
+
+    .hero-progress-card {
+      margin-top: var(--space-8);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-md);
+      max-width: 720px;
+    }
+
+    .hero-progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    .hero-progress-label {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .hero-progress-percent {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-progress-bar {
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .hero-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--stage-3));
+      border-radius: 999px;
+      transition: width 600ms var(--ease-out);
+      width: 0%;
+    }
+    .hero-progress-footer {
+      margin-top: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    .hero-progress-footer strong { color: var(--text-soft); font-weight: 500; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: 999px;
+      background-color: var(--bg-subtle);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       BENTO GRID (Summary)
+       ========================================================= */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-4);
+    }
+    .bento-card {
+      grid-column: span 12;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      transition: transform var(--duration-base) var(--ease-out),
+                  box-shadow var(--duration-base) var(--ease-out),
+                  border-color var(--duration-base) var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .bento-stat {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: var(--space-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .bento-label {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .bento-card.feature {
+      grid-column: span 12;
+      background: linear-gradient(135deg, var(--accent-soft), transparent 70%);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .bento-card.feature {
+      background: linear-gradient(135deg, var(--accent-soft), transparent 70%);
+    }
+
+    @media (min-width: 640px) {
+      .bento-card { grid-column: span 6; }
+      .bento-card.wide { grid-column: span 6; }
+    }
+    @media (min-width: 960px) {
+      .bento-card { grid-column: span 3; }
+      .bento-card.wide { grid-column: span 6; }
+      .bento-card.feature { grid-column: span 6; }
+    }
+
+    /* =========================================================
+       SECCIÓN INVERSIÓN
+       ========================================================= */
+    .invest-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    @media (min-width: 768px) {
+      .invest-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .invest-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--duration-base) var(--ease-out),
+                  box-shadow var(--duration-base) var(--ease-out),
+                  border-color var(--duration-base) var(--ease-out);
+    }
+    .invest-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .invest-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      margin-bottom: var(--space-4);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .invest-card.priority .invest-card-icon { background-color: var(--accent-soft); color: var(--accent); }
+    .invest-card.advanced .invest-card-icon { background-color: var(--stage-3-soft); color: var(--stage-3); }
+    .invest-card.optional .invest-card-icon { background-color: var(--stage-4-soft); color: var(--stage-4); }
+
+    .invest-card h3 { font-size: 1.0625rem; margin-bottom: var(--space-3); }
+    .invest-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      color: var(--text-soft);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+    .invest-card li {
+      padding-left: var(--space-4);
+      position: relative;
+    }
+    .invest-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 1px;
+      background-color: var(--text-dim);
+    }
+
+    .total-callout {
+      background: linear-gradient(135deg, var(--surface), var(--bg-subtle));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5) var(--space-6);
+      margin-bottom: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .total-callout-label { color: var(--text-muted); font-size: 0.9375rem; }
+    .total-callout-value {
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      color: var(--text);
+    }
+
+    .info-note {
+      background-color: var(--success-soft);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-6);
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+      font-size: 0.9375rem;
+      color: var(--text-soft);
+      border: 1px solid transparent;
+    }
+    .info-note-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--success);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .reduce-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+    }
+    .reduce-card ol {
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .reduce-card ol li {
+      counter-increment: step;
+      padding-left: var(--space-8);
+      position: relative;
+      color: var(--text-soft);
+      font-size: 0.9375rem;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .reduce-card ol li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* =========================================================
+       COMPUTADORA RECOMENDADA
+       ========================================================= */
+    .specs-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    .specs-card h3 { font-size: 1.125rem; margin-bottom: var(--space-4); }
+    .specs-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    @media (min-width: 768px) {
+      .specs-list { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-6); }
+    }
+    .specs-list li {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: var(--space-4);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+      color: var(--text-soft);
+    }
+    .specs-list li:last-child { border-bottom: none; }
+    .specs-list li dt, .specs-list li strong:first-child {
+      color: var(--text);
+      font-weight: 500;
+      min-width: 9rem;
+    }
+
+    .laptop-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    @media (min-width: 768px) {
+      .laptop-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .laptop-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--duration-base) var(--ease-out),
+                  box-shadow var(--duration-base) var(--ease-out),
+                  border-color var(--duration-base) var(--ease-out);
+      position: relative;
+    }
+    .laptop-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .laptop-card.is-recommended {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+    }
+
+    .laptop-tag {
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.625rem;
+      border-radius: 999px;
+    }
+
+    .laptop-tier {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+    .laptop-price {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      color: var(--text);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .laptop-price .currency {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 0.25rem;
+    }
+    .laptop-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      font-size: 0.9375rem;
+      color: var(--text-soft);
+    }
+    .laptop-card li {
+      padding-left: var(--space-4);
+      position: relative;
+      line-height: 1.5;
+    }
+    .laptop-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 1px;
+      background-color: var(--text-dim);
+    }
+
+    .why-mac {
+      background: linear-gradient(135deg, var(--surface), var(--bg-subtle));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-4);
+    }
+    .why-mac h3 {
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .why-mac-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      list-style: none;
+      font-size: 0.9375rem;
+      color: var(--text-soft);
+    }
+    @media (min-width: 640px) {
+      .why-mac-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .why-mac-grid li {
+      padding-left: var(--space-5);
+      position: relative;
+    }
+    .why-mac-grid li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .windows-note {
+      background-color: var(--warning-soft);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-6);
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+      font-size: 0.9375rem;
+      color: var(--text-soft);
+    }
+    .windows-note-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--warning);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       CRONOGRAMA — Timeline horizontal moderno
+       ========================================================= */
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      counter-reset: stage;
+    }
+    @media (min-width: 768px) {
+      .timeline {
+        grid-template-columns: repeat(5, 1fr);
+        gap: var(--space-4);
+      }
+    }
+
+    .timeline-item {
+      counter-increment: stage;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      position: relative;
+      transition: transform var(--duration-base) var(--ease-out),
+                  box-shadow var(--duration-base) var(--ease-out);
+      overflow: hidden;
+    }
+    .timeline-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: currentColor;
+    }
+    .timeline-item[data-stage="1"] { color: var(--stage-1); }
+    .timeline-item[data-stage="2"] { color: var(--stage-2); }
+    .timeline-item[data-stage="3"] { color: var(--stage-3); }
+    .timeline-item[data-stage="4"] { color: var(--stage-4); }
+    .timeline-item[data-stage="5"] { color: var(--stage-5); }
+
+    .timeline-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: currentColor;
+      margin-bottom: var(--space-2);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .timeline-num::before {
+      content: counter(stage);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: currentColor;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .timeline-num::before { color: var(--bg); }
+    .timeline-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: var(--space-1);
+      letter-spacing: -0.015em;
+    }
+    .timeline-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-bottom: var(--space-3);
+      line-height: 1.4;
+    }
+    .timeline-months {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       FILTROS — Segmented control
+       ========================================================= */
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+    .filters {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: transparent;
+      border: none;
+      padding: 0.4375rem 0.875rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: 999px;
+      min-height: 32px;
+      letter-spacing: -0.005em;
+    }
+    .filter-btn:hover {
+      background: transparent;
+      color: var(--text);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+    .filter-count {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================
+       TARJETAS DE FASE
+       ========================================================= */
+    .phases-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .phase-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      transition: opacity var(--duration-base) var(--ease-out),
+                  border-color var(--duration-base) var(--ease-out),
+                  box-shadow var(--duration-base) var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+    .phase-card.hidden { display: none; }
+    .phase-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--stage-color, var(--border));
+    }
+    .phase-card[data-stage="1"] { --stage-color: var(--stage-1); --stage-soft: var(--stage-1-soft); }
+    .phase-card[data-stage="2"] { --stage-color: var(--stage-2); --stage-soft: var(--stage-2-soft); }
+    .phase-card[data-stage="3"] { --stage-color: var(--stage-3); --stage-soft: var(--stage-3-soft); }
+    .phase-card[data-stage="4"] { --stage-color: var(--stage-4); --stage-soft: var(--stage-4-soft); }
+    .phase-card[data-stage="5"] { --stage-color: var(--stage-5); --stage-soft: var(--stage-5-soft); }
+
+    .phase-card.completed {
+      opacity: 0.85;
+    }
+
+    .phase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-5);
+    }
+
+    .phase-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-2);
+    }
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.5rem;
+      background-color: var(--stage-soft);
+      color: var(--stage-color);
+      border-radius: 6px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .stage-badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: currentColor;
+      border-radius: 50%;
+    }
+
+    .phase-title {
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      margin-bottom: var(--space-1);
+    }
+    .phase-duration {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .phase-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.8125rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .phase-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+    .phase-status.pending {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+    .phase-status.in-progress {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+    }
+    .phase-status.completed {
+      background-color: var(--success-soft);
+      color: var(--success);
+    }
+
+    .phase-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+    @media (min-width: 768px) {
+      .phase-body { grid-template-columns: 1.4fr 1fr; }
+    }
+
+    .phase-section h4 { margin-bottom: var(--space-3); }
+
+    .topics-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: 0.625rem var(--space-3);
+      border-radius: var(--radius-md);
+      transition: background-color var(--duration-fast) var(--ease-out);
+      cursor: pointer;
+    }
+    .topic-item:hover { background-color: var(--bg-subtle); }
+    .topic-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      background-color: var(--surface);
+      transition: background-color var(--duration-fast) var(--ease-out),
+                  border-color var(--duration-fast) var(--ease-out);
+    }
+    .topic-item input[type="checkbox"]:hover { border-color: var(--text-muted); }
+    .topic-item input[type="checkbox"]:checked {
+      background-color: var(--stage-color, var(--accent));
+      border-color: var(--stage-color, var(--accent));
+    }
+    .topic-item input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 5px;
+      width: 4px;
+      height: 8px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    [data-theme="dark"] .topic-item input[type="checkbox"]:checked::after {
+      border-color: var(--bg);
+    }
+    .topic-item label {
+      flex: 1;
+      cursor: pointer;
+      color: var(--text-soft);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      transition: color var(--duration-fast) var(--ease-out);
+    }
+    .topic-item input:checked + label {
+      color: var(--text-dim);
+      text-decoration: line-through;
+      text-decoration-color: var(--text-dim);
+      text-decoration-thickness: 1px;
+    }
+
+    .info-block {
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      font-size: 0.9375rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      margin-bottom: var(--space-4);
+    }
+
+    .resources-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .resources-list li {
+      padding: 0.5rem 0;
+    }
+    .resources-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+    .resources-list a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .resources-list a::after {
+      content: "↗";
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      transition: transform var(--duration-fast) var(--ease-out);
+    }
+    .resources-list a:hover::after { transform: translate(2px, -2px); }
+
+    .phase-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      padding-top: var(--space-5);
+      margin-top: var(--space-5);
+      border-top: 1px solid var(--border);
+    }
+
+    .phase-progress-mini {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex: 1;
+      min-width: 0;
+    }
+    .phase-progress-bar {
+      flex: 1;
+      max-width: 200px;
+      height: 5px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .phase-progress-fill {
+      height: 100%;
+      background-color: var(--stage-color, var(--accent));
+      border-radius: 999px;
+      transition: width var(--duration-slow) var(--ease-out);
+    }
+    .phase-progress-text {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .complete-phase-btn {
+      background-color: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 500;
+      font-size: 0.875rem;
+      padding: 0.5rem 1rem;
+    }
+    .complete-phase-btn:hover:not(:disabled) {
+      background-color: var(--text);
+      color: var(--bg);
+      opacity: 0.92;
+    }
+    .complete-phase-btn.is-completed {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border-color: transparent;
+    }
+    .complete-phase-btn.is-completed:hover:not(:disabled) {
+      background-color: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* =========================================================
+       SECCIÓN CIERRE
+       ========================================================= */
+    .closing {
+      background: linear-gradient(135deg, var(--surface), var(--bg-subtle));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      text-align: center;
+    }
+    .closing-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-3);
+    }
+    .closing h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: var(--space-5);
+      max-width: 22ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .closing p {
+      max-width: 60ch;
+      margin: 0 auto var(--space-4);
+      color: var(--text-soft);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+    }
+
+    .reset-block { margin-top: var(--space-8); text-align: center; }
+    .btn-danger {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+    }
+    .btn-danger:hover {
+      border-color: var(--stage-5);
+      color: var(--stage-5);
+      background-color: transparent;
+    }
+    .reset-step-2 {
+      display: none;
+      margin-top: var(--space-4);
+      padding: var(--space-5);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .reset-step-2.visible { display: block; }
+    .reset-step-2 p {
+      margin-bottom: var(--space-4);
+      color: var(--text);
+      font-size: 0.9375rem;
+    }
+    .reset-buttons {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+    .btn-confirm-danger {
+      background-color: var(--stage-5);
+      border-color: var(--stage-5);
+      color: white;
+    }
+    .btn-confirm-danger:hover {
+      background-color: var(--stage-5);
+      color: white;
+      opacity: 0.92;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .site-footer {
+      text-align: center;
+      padding: var(--space-8) var(--space-5);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: var(--space-8);
+    }
+
+    /* =========================================================
+       UTILIDADES
+       ========================================================= */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .icon { width: 1em; height: 1em; display: inline-block; vertical-align: middle; }
+
+    /* =========================================================
+       OPTIMIZACIONES MÓVIL
+       ========================================================= */
+    @media (max-width: 640px) {
+      /* Layout y secciones más compactas */
+      section { padding: var(--space-8) 0; }
+      .container { padding: 0 var(--space-4); }
+
+      /* Topbar más bajo y ajustado */
+      .topbar-inner { height: 56px; padding: 0 var(--space-4); gap: var(--space-3); }
+
+      /* Hero más compacto */
+      .hero { padding: var(--space-8) 0 var(--space-6); }
+      .hero h1 {
+        font-size: clamp(1.625rem, 8vw, 2.25rem);
+        line-height: 1.15;
+        margin-bottom: var(--space-3);
+      }
+      .hero-eyebrow { font-size: 0.75rem; padding: 0.3125rem 0.75rem; margin-bottom: var(--space-4); }
+      .hero-subtitle { font-size: 1rem; margin-bottom: var(--space-5); }
+      .hero-meta { gap: var(--space-3) var(--space-4); font-size: 0.875rem; }
+      .hero-progress-card {
+        padding: var(--space-5);
+        margin-top: var(--space-6);
+        border-radius: var(--radius-xl);
+      }
+      .hero-progress-percent { font-size: 1.625rem; }
+      .hero-progress-footer { flex-wrap: wrap; gap: var(--space-2); }
+
+      /* Bento más denso */
+      .bento { gap: var(--space-3); }
+      .bento-card { padding: var(--space-4); border-radius: var(--radius-lg); }
+      .bento-stat { font-size: 1.625rem; }
+      .bento-card.feature .bento-stat,
+      .bento-card.wide .bento-stat { font-size: 1.375rem !important; }
+
+      /* Sección subtitle */
+      .section-subtitle { font-size: 0.9375rem; margin-bottom: var(--space-5); }
+
+      /* Inversión */
+      .invest-card { padding: var(--space-4); border-radius: var(--radius-lg); }
+      .invest-card-icon { width: 32px; height: 32px; margin-bottom: var(--space-3); }
+      .invest-card h3 { font-size: 1rem; }
+      .invest-card ul { font-size: 0.9375rem; }
+      .total-callout {
+        padding: var(--space-4);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+        border-radius: var(--radius-lg);
+      }
+      .total-callout-value { font-size: 1.125rem; line-height: 1.3; }
+      .info-note, .windows-note { padding: var(--space-3) var(--space-4); font-size: 0.875rem; }
+      .reduce-card { padding: var(--space-4); border-radius: var(--radius-lg); }
+
+      /* Computadora */
+      .specs-card { padding: var(--space-4); border-radius: var(--radius-lg); }
+      .specs-card h3 { font-size: 1rem; }
+      .specs-list li {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+        padding: var(--space-3) 0;
+        font-size: 0.9375rem;
+      }
+      .specs-list li strong:first-child { min-width: 0; font-size: 0.8125rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+      .laptop-card { padding: var(--space-4); border-radius: var(--radius-lg); }
+      .laptop-price { font-size: 1.25rem; padding-bottom: var(--space-3); margin-bottom: var(--space-3); }
+      .laptop-tag { right: 12px; font-size: 0.625rem; }
+      .why-mac { padding: var(--space-4); border-radius: var(--radius-lg); }
+      .why-mac h3 { font-size: 1rem; }
+
+      /* Timeline */
+      .timeline-item { padding: var(--space-4); border-radius: var(--radius-md); }
+      .timeline-title { font-size: 0.9375rem; }
+
+      /* Filtros con scroll horizontal en lugar de wrap */
+      .filters-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-3);
+      }
+      .filters {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .filters::-webkit-scrollbar { display: none; }
+      .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        min-height: 36px;
+        padding: 0.5rem 0.875rem;
+      }
+      .filter-count { font-size: 0.8125rem; }
+
+      /* Tarjetas de fase: más densas y apilables */
+      .phase-card { padding: var(--space-4); border-radius: var(--radius-lg); }
+      .phase-card::before { width: 4px; }
+      .phase-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+        margin-bottom: var(--space-4);
+      }
+      .phase-eyebrow { flex-wrap: wrap; gap: var(--space-2); font-size: 0.6875rem; margin-bottom: var(--space-2); }
+      .phase-title { font-size: 1.125rem; line-height: 1.25; }
+      .phase-duration { font-size: 0.8125rem; }
+      .stage-badge { font-size: 0.6875rem; padding: 0.1875rem 0.4375rem; }
+      .phase-status { align-self: flex-start; font-size: 0.75rem; padding: 0.3125rem 0.625rem; }
+      .phase-body { gap: var(--space-4); }
+      .topic-item { padding: 0.5625rem var(--space-2); gap: var(--space-2); }
+      .topic-item label { font-size: 0.9375rem; }
+      .info-block { padding: var(--space-3) var(--space-4); font-size: 0.9375rem; }
+
+      /* Phase footer apilado y botón full-width */
+      .phase-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-3);
+        padding-top: var(--space-4);
+        margin-top: var(--space-4);
+      }
+      .phase-progress-mini { width: 100%; }
+      .phase-progress-bar { max-width: none; }
+      .complete-phase-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.75rem 1rem;
+      }
+
+      /* Closing */
+      .closing {
+        padding: var(--space-6) var(--space-4);
+        border-radius: var(--radius-xl);
+      }
+      .closing p { font-size: 0.9375rem; }
+
+      /* Footer */
+      .site-footer { padding: var(--space-6) var(--space-4); font-size: 0.8125rem; }
+    }
+
+    /* Pantallas muy pequeñas (iPhone SE, 320–380px) */
+    @media (max-width: 380px) {
+      html { font-size: 15px; }
+      .container { padding: 0 var(--space-3); }
+      .topbar-inner { padding: 0 var(--space-3); gap: var(--space-2); }
+      .brand { font-size: 0.875rem; }
+      .brand-mark { width: 24px; height: 24px; font-size: 0.6875rem; }
+      .theme-toggle { padding: 0.4375rem 0.5rem; font-size: 0.75rem; }
+      .hero h1 { font-size: 1.5rem; }
+      .hero-subtitle { font-size: 0.9375rem; }
+      .hero-meta { gap: var(--space-2) var(--space-3); font-size: 0.8125rem; }
+      .bento-stat { font-size: 1.5rem; }
+      .laptop-price { font-size: 1.125rem; }
+    }
+
+    /* Mejora touch targets en todos los móviles */
+    @media (hover: none) and (pointer: coarse) {
+      button, .topic-item, a { min-height: 44px; }
+      .topic-item { padding: 0.75rem var(--space-2); }
+      /* Quita hover lift en táctiles */
+      .bento-card:hover,
+      .invest-card:hover,
+      .laptop-card:hover,
+      .timeline-item:hover,
+      .phase-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       TOPBAR STICKY
+       ========================================================= -->
+  <header class="topbar" id="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">E</div>
+        <span>Ruta de aprendizaje</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-progress" aria-hidden="true">
+          <span><strong id="topbar-percent">0</strong>%</span>
+          <div class="topbar-progress-bar">
+            <div id="topbar-progress-fill" class="topbar-progress-fill"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+          <svg class="theme-toggle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path id="theme-icon-path" d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.5a5.5 5.5 0 010 11V2.5z"/>
+          </svg>
+          <span class="theme-toggle-text" id="theme-toggle-text">Oscuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          Plan personalizado · 2026
+        </span>
+        <h1>
+          Ernesto L. Pérez.<br>
+          <span class="accent-text">De cero a desarrollador full-stack con dominio de IA.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Un camino estructurado en 14 meses, 5 etapas y 15 fases. Marca tu progreso y avanza a tu ritmo. Todo se guarda automáticamente.
+        </p>
+        <div class="hero-meta">
+          <span class="hero-meta-item"><strong>14</strong> meses</span>
+          <span class="hero-meta-item"><strong>5</strong> etapas</span>
+          <span class="hero-meta-item"><strong>15</strong> fases</span>
+          <span class="hero-meta-item"><strong>10–15h</strong> por semana</span>
+        </div>
+
+        <div class="hero-progress-card reveal">
+          <div class="hero-progress-header">
+            <span class="hero-progress-label">Tu progreso global</span>
+            <span class="hero-progress-percent"><span id="hero-percent">0</span>%</span>
+          </div>
+          <div class="hero-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso global del plan">
+            <div id="hero-progress-fill" class="hero-progress-fill"></div>
+          </div>
+          <div class="hero-progress-footer">
+            <span class="pill" id="current-stage-pill">Etapa 1 · Fundamentos</span>
+            <span><strong id="completed-topics-text">0 temas completados</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RESUMEN (Bento)
+         ========================================================= -->
+    <section aria-labelledby="summary-heading">
+      <div class="container">
+        <h2 id="summary-heading" class="reveal">El plan, en números</h2>
+        <p class="section-subtitle reveal">Una vista rápida de lo que vas a recorrer.</p>
+        <div class="bento">
+          <article class="bento-card reveal">
+            <div class="bento-stat">14<span style="font-size: 0.6em; color: var(--text-muted); font-weight: 500; margin-left: 0.25rem;">meses</span></div>
+            <div class="bento-label">Duración total estimada</div>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-stat">5 · 15</div>
+            <div class="bento-label">Etapas y fases</div>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-stat">10–15<span style="font-size: 0.6em; color: var(--text-muted); font-weight: 500; margin-left: 0.25rem;">h/sem</span></div>
+            <div class="bento-label">Dedicación recomendada</div>
+          </article>
+          <article class="bento-card reveal">
+            <div class="bento-stat">440–600<span style="font-size: 0.6em; color: var(--text-muted); font-weight: 500; margin-left: 0.25rem;">USD</span></div>
+            <div class="bento-label">Inversión total en 14 meses</div>
+          </article>
+          <article class="bento-card feature reveal">
+            <div class="bento-stat"><span id="summary-percent">0</span>%</div>
+            <div class="bento-label">Tu progreso actual — todo se guarda automáticamente en este navegador</div>
+          </article>
+          <article class="bento-card wide reveal">
+            <div class="bento-stat" style="font-size: 1.5rem;">Ritmo constante &gt; ritmo intenso</div>
+            <div class="bento-label">Una hora bien aprovechada cada día rinde más que diez horas saltadas un domingo.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INVERSIÓN
+         ========================================================= -->
+    <section aria-labelledby="investment-heading">
+      <div class="container">
+        <h2 id="investment-heading" class="reveal">Inversión estimada</h2>
+        <p class="section-subtitle reveal">Tres bloques de gasto: lo indispensable, lo avanzado y lo opcional.</p>
+
+        <div class="invest-grid">
+          <article class="invest-card priority reveal">
+            <div class="invest-card-icon" aria-hidden="true">①</div>
+            <h3>Indispensables · todo el plan</h3>
+            <ul>
+              <li>Claude Pro: 20 USD/mes durante 14 meses como tutor diario. Total: 280 USD</li>
+              <li>Conexión a internet estable (se asume que ya existe)</li>
+            </ul>
+          </article>
+
+          <article class="invest-card advanced reveal">
+            <div class="invest-card-icon" aria-hidden="true">②</div>
+            <h3>Etapas avanzadas · meses 10–14</h3>
+            <ul>
+              <li>API de Anthropic: 10–30 USD/mes durante meses 12–15. Total: 80–150 USD</li>
+              <li>Dominio propio .com: 12–15 USD al año</li>
+              <li>Hosting en Vercel o Railway: gratuito al inicio, 5–20 USD/mes si crece</li>
+              <li>Base de datos vectorial Pinecone: tier gratuito durante todo el aprendizaje</li>
+            </ul>
+          </article>
+
+          <article class="invest-card optional reveal">
+            <div class="invest-card-icon" aria-hidden="true">③</div>
+            <h3>Opcionales pero recomendables</h3>
+            <ul>
+              <li>Cursos puntuales en Udemy en oferta: 200–400 MXN cada uno, máximo 2 o 3</li>
+              <li>Certificación oficial de Anthropic en prompt engineering (si está disponible)</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="total-callout reveal">
+          <span class="total-callout-label">Total acumulado estimado en 14 meses</span>
+          <span class="total-callout-value">440 – 600 USD · 7,500 – 10,000 MXN</span>
+        </div>
+
+        <div class="info-note reveal">
+          <span class="info-note-icon" aria-hidden="true">i</span>
+          <span>Más del <strong>90% del contenido</strong> se aprende con recursos completamente gratuitos. Estos costos son por servicios que aceleran el aprendizaje y permiten desplegar proyectos reales.</span>
+        </div>
+
+        <article class="reduce-card reveal">
+          <h3>Cómo reducir la inversión</h3>
+          <ol>
+            <li>Usar el tier gratuito de claude.ai durante los primeros meses (con límites de mensajes).</li>
+            <li>Aprovechar 100% recursos gratuitos en YouTube y documentación oficial.</li>
+            <li>Compartir suscripciones familiares cuando sea posible.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COMPUTADORA
+         ========================================================= -->
+    <section aria-labelledby="computer-heading">
+      <div class="container">
+        <h2 id="computer-heading" class="reveal">Computadora recomendada</h2>
+        <p class="section-subtitle reveal">Conviene tener el equipo desde el primer día. Estas son las especificaciones y tres opciones según presupuesto.</p>
+
+        <article class="specs-card reveal">
+          <h3>Especificaciones mínimas</h3>
+          <ul class="specs-list">
+            <li><strong>RAM</strong><span>16 GB · 8 GB se queda corto con Docker, navegador y VS Code abiertos</span></li>
+            <li><strong>Almacenamiento</strong><span>512 GB SSD, idealmente NVMe</span></li>
+            <li><strong>Procesador</strong><span>Intel i5 12va gen+, Ryzen 5 5000+, o Apple M2+</span></li>
+            <li><strong>Pantalla</strong><span>14–15", Full HD mínimo, preferentemente antirreflejante</span></li>
+            <li><strong>Teclado</strong><span>Cómodo: se usará muchas horas al día</span></li>
+            <li><strong>Batería</strong><span>Mínimo 6 horas de uso real</span></li>
+            <li><strong>Sistema</strong><span>macOS, Linux, o Windows con WSL2 desde el día 1</span></li>
+          </ul>
+        </article>
+
+        <div class="laptop-grid">
+          <article class="laptop-card reveal">
+            <div class="laptop-tier">Económica</div>
+            <div class="laptop-price">14,000<span class="currency">– 18,000 MXN</span></div>
+            <ul>
+              <li>Lenovo IdeaPad Slim 3 con Ryzen 5, 16 GB RAM, 512 GB SSD</li>
+              <li>HP Pavilion con i5 12va gen, 16 GB RAM, 512 GB SSD</li>
+              <li>ThinkPad T14 o T480 reacondicionado con upgrades</li>
+            </ul>
+          </article>
+
+          <article class="laptop-card is-recommended reveal">
+            <span class="laptop-tag">Recomendada</span>
+            <div class="laptop-tier">Equilibrada</div>
+            <div class="laptop-price">22,000<span class="currency">– 28,000 MXN</span></div>
+            <ul>
+              <li>MacBook Air M2 o M3 con 16 GB RAM, 256–512 GB SSD</li>
+              <li>Lenovo ThinkPad E14 con i7, 16 GB RAM, 512 GB SSD</li>
+              <li>ASUS Vivobook S 14 OLED con i7, 16 GB RAM, 512 GB SSD</li>
+            </ul>
+          </article>
+
+          <article class="laptop-card reveal">
+            <div class="laptop-tier">Premium</div>
+            <div class="laptop-price">32,000<span class="currency">– 45,000 MXN</span></div>
+            <ul>
+              <li>MacBook Air M3 con 16 GB RAM, 512 GB SSD o más</li>
+              <li>MacBook Pro M3 con 16 GB RAM, 512 GB SSD (ideal para IA local)</li>
+              <li>Lenovo ThinkPad X1 Carbon</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="why-mac reveal">
+          <h3>Por qué se recomienda especialmente MacBook Air M2 o M3</h3>
+          <ul class="why-mac-grid">
+            <li>Ecosistema estable y predecible, con menos sorpresas técnicas</li>
+            <li>Funcionamiento silencioso, sin ruido de ventiladores</li>
+            <li>Pantalla de alta calidad que reduce la fatiga visual</li>
+            <li>Batería de 15+ horas de uso real</li>
+            <li>Sistema basado en Unix, ideal para desarrollo profesional</li>
+            <li>Construcción sólida que dura toda la carrera universitaria</li>
+          </ul>
+        </article>
+
+        <div class="windows-note reveal">
+          <span class="windows-note-icon" aria-hidden="true">!</span>
+          <span><strong>Si elige Windows:</strong> instalar WSL2 desde el primer día para tener un entorno Linux real disponible.</span>
+        </div>
+
+        <article class="specs-card reveal">
+          <h3>Periféricos recomendados · comprar gradualmente</h3>
+          <ul class="specs-list">
+            <li><strong>Monitor 24"</strong><span>3,000–5,000 MXN · Reduce fatiga al trabajar muchas horas</span></li>
+            <li><strong>Teclado mecánico</strong><span>1,000–2,500 MXN · Switches red o brown si los ruidos distraen</span></li>
+            <li><strong>Audífonos ANC</strong><span>1,500–4,000 MXN · Importantes para concentración profunda</span></li>
+            <li><strong>Soporte ergonómico</strong><span>300–600 MXN · Previene dolor de cuello y espalda</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CRONOGRAMA
+         ========================================================= -->
+    <section aria-labelledby="stages-heading">
+      <div class="container">
+        <h2 id="stages-heading" class="reveal">Las 5 etapas</h2>
+        <p class="section-subtitle reveal">El recorrido completo, dividido en bloques con sentido propio.</p>
+
+        <div class="timeline">
+          <article class="timeline-item reveal" data-stage="1">
+            <div class="timeline-num">Etapa</div>
+            <h3 class="timeline-title">Fundamentos</h3>
+            <p class="timeline-desc">Pensamiento computacional y Python desde cero</p>
+            <div class="timeline-months">Meses 1 – 2</div>
+          </article>
+          <article class="timeline-item reveal" data-stage="2">
+            <div class="timeline-num">Etapa</div>
+            <h3 class="timeline-title">Herramientas</h3>
+            <p class="timeline-desc">Terminal, Linux, Git, GitHub y VS Code</p>
+            <div class="timeline-months">Mes 3</div>
+          </article>
+          <article class="timeline-item reveal" data-stage="3">
+            <div class="timeline-num">Etapa</div>
+            <h3 class="timeline-title">Desarrollo web</h3>
+            <p class="timeline-desc">Frontend, backend, bases de datos y APIs</p>
+            <div class="timeline-months">Meses 4 – 7</div>
+          </article>
+          <article class="timeline-item reveal" data-stage="4">
+            <div class="timeline-num">Etapa</div>
+            <h3 class="timeline-title">Móvil y deploy</h3>
+            <p class="timeline-desc">React Native, Docker, CI/CD y producción</p>
+            <div class="timeline-months">Meses 8 – 9</div>
+          </article>
+          <article class="timeline-item reveal" data-stage="5">
+            <div class="timeline-num">Etapa</div>
+            <h3 class="timeline-title">IA y Claude</h3>
+            <p class="timeline-desc">Teoría, prompt engineering, API y agentes</p>
+            <div class="timeline-months">Meses 10 – 14</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FASES
+         ========================================================= -->
+    <section aria-labelledby="phases-heading">
+      <div class="container">
+        <h2 id="phases-heading" class="reveal">Las 15 fases</h2>
+        <p class="section-subtitle reveal">Cada fase tiene temas, un proyecto y recursos. Marca lo que vayas completando — todo se guarda solo.</p>
+
+        <div class="filters-bar reveal">
+          <div class="filters" role="group" aria-label="Filtrar fases por estado">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button class="filter-btn" type="button" data-filter="pending" aria-pressed="false">Pendientes</button>
+            <button class="filter-btn" type="button" data-filter="in-progress" aria-pressed="false">En progreso</button>
+            <button class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Completadas</button>
+          </div>
+          <span class="filter-count" id="filter-count">15 fases visibles</span>
+        </div>
+
+        <div id="phases-container" class="phases-list">
+          <!-- Las tarjetas de fase se generan con JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CIERRE
+         ========================================================= -->
+    <section aria-labelledby="closing-heading">
+      <div class="container">
+        <article class="closing reveal">
+          <div class="closing-eyebrow">Para terminar</div>
+          <h2 id="closing-heading">Este plan se ajusta a ti, no al revés.</h2>
+          <p>Está pensado para acompañarte mes a mes, no para apurarte. La constancia importa mucho más que la velocidad: una hora bien aprovechada cada día rinde más que diez horas saltadas un domingo.</p>
+          <p>Si una semana no logras avanzar lo previsto, no pasa nada. Marca lo que vayas completando y observa cómo el progreso aparece solo.</p>
+          <p>Cuando llegues a la última fase, vas a tener algo poco común: criterio técnico real, proyectos que funcionan y una forma sólida de trabajar con IA. Eso vale más que cualquier título.</p>
+        </article>
+
+        <div class="reset-block">
+          <button id="reset-btn-1" type="button" class="btn-danger">Reiniciar todo el progreso</button>
+          <div id="reset-step-2" class="reset-step-2" role="alertdialog" aria-labelledby="reset-confirm-text" aria-hidden="true">
+            <p id="reset-confirm-text">Esto borrará todos los temas marcados. ¿Confirmas?</p>
+            <div class="reset-buttons">
+              <button id="reset-confirm" type="button" class="btn-confirm-danger">Sí, reiniciar todo</button>
+              <button id="reset-cancel" type="button">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    Plan creado con cariño por tu primo · 2026
+  </footer>
+
+  <script>
+    /* =========================================================
+       DATOS DE LAS 15 FASES
+       ========================================================= */
+    const PHASES = [
+      {
+        number: 1, stage: 1, stageName: "Fundamentos", title: "Pensamiento computacional", duration: "3 semanas",
+        topics: ["Lógica proposicional", "Algoritmos básicos", "Pseudocódigo", "Sistema binario", "Sistemas numéricos", "Cómo funciona internamente una computadora", "Sistemas operativos a nivel conceptual"],
+        project: "Resolver 50 problemas en pseudocódigo de dificultad creciente.",
+        resources: [{ text: "CS50x de Harvard", url: "https://cs50.harvard.edu/x/" }]
+      },
+      {
+        number: 2, stage: 1, stageName: "Fundamentos", title: "Python desde cero", duration: "5 semanas",
+        topics: ["Variables, tipos de datos y operadores", "Condicionales", "Bucles for y while", "Funciones", "Listas, tuplas, diccionarios y sets", "Manejo de archivos", "Módulos", "Programación orientada a objetos básica", "Manejo de errores con try/except"],
+        project: "Calculadora científica en consola y gestor de tareas con persistencia en archivo JSON.",
+        resources: [{ text: "Curso de Python de freeCodeCamp en español", url: "https://www.freecodecamp.org/espanol/" }]
+      },
+      {
+        number: 3, stage: 2, stageName: "Herramientas", title: "Terminal y Linux", duration: "2 semanas",
+        topics: ["Comandos básicos (ls, cd, mkdir, rm, cp, mv, cat, less, grep, find)", "Navegación de archivos", "Permisos con chmod", "WSL en Windows", "Editor vim a nivel básico", "Pipes y redirecciones"],
+        project: "5 scripts bash que automaticen tareas reales (backup, renombrar archivos en lote, etc.).",
+        resources: [{ text: "Tutorial de Linux Command Line de freeCodeCamp", url: "https://www.freecodecamp.org/news/" }]
+      },
+      {
+        number: 4, stage: 2, stageName: "Herramientas", title: "Git, GitHub y VS Code", duration: "2 semanas",
+        topics: ["Control de versiones", "Comandos init, add, commit, push, pull", "Branches", "Merges y resolución de conflictos", "Pull requests", "GitHub Flow", "Extensiones esenciales de VS Code", "Atajos de teclado"],
+        project: "Publicar 3 repositorios en GitHub con README profesional escrito en markdown.",
+        resources: [
+          { text: "Documentación oficial de Git", url: "https://git-scm.com/doc" },
+          { text: "GitHub Skills", url: "https://skills.github.com/" }
+        ]
+      },
+      {
+        number: 5, stage: 3, stageName: "Desarrollo web", title: "HTML, CSS y JavaScript", duration: "4 semanas",
+        topics: ["HTML semántico", "CSS (flexbox, grid, responsive, media queries)", "JavaScript moderno (DOM, eventos, fetch, async/await)", "ES6+: destructuring y módulos", "Accesibilidad básica con ARIA"],
+        project: "Portafolio personal responsive con al menos 4 secciones y formulario funcional.",
+        resources: [
+          { text: "freeCodeCamp en español", url: "https://www.freecodecamp.org/espanol/" },
+          { text: "Canal de Midudev en YouTube", url: "https://www.youtube.com/@midulive" }
+        ]
+      },
+      {
+        number: 6, stage: 3, stageName: "Desarrollo web", title: "Frontend con React", duration: "4 semanas",
+        topics: ["Componentes funcionales y props", "useState", "useEffect", "useContext", "React Router", "Tailwind CSS", "Next.js básico con App Router"],
+        project: "App de clima usando OpenWeather API con sistema de favoritos guardados en localStorage.",
+        resources: [
+          { text: "Documentación oficial de React", url: "https://react.dev" },
+          { text: "Curso de React de Midudev", url: "https://www.youtube.com/@midulive" }
+        ]
+      },
+      {
+        number: 7, stage: 3, stageName: "Desarrollo web", title: "Backend y APIs", duration: "4 semanas",
+        topics: ["Node.js + Express (o FastAPI con Python)", "Arquitectura REST", "Formato JSON", "Autenticación con JWT", "Middleware", "Manejo de errores", "Validación de datos", "Variables de entorno"],
+        project: "API completa de blog con registro, login, CRUD de posts y comentarios.",
+        resources: [
+          { text: "Canal Fazt Code en YouTube", url: "https://www.youtube.com/@FaztCode" },
+          { text: "Documentación oficial de Express", url: "https://expressjs.com/" }
+        ]
+      },
+      {
+        number: 8, stage: 3, stageName: "Desarrollo web", title: "Bases de datos", duration: "4 semanas",
+        topics: ["Modelo entidad-relación", "Diseño de esquemas", "SQL (PostgreSQL)", "Consultas con SELECT y joins", "Índices y transacciones", "NoSQL (MongoDB)", "ORMs (Prisma o SQLAlchemy)", "Migraciones"],
+        project: "Plataforma fullstack tipo Twitter clone con CRUD completo, autenticación y relaciones entre usuarios.",
+        resources: [
+          { text: "Documentación de PostgreSQL", url: "https://www.postgresql.org/docs/" },
+          { text: "Curso de SQL de freeCodeCamp", url: "https://www.freecodecamp.org/news/" }
+        ]
+      },
+      {
+        number: 9, stage: 4, stageName: "Móvil y despliegue", title: "Apps móviles con React Native", duration: "4 semanas",
+        topics: ["Expo", "Navegación con React Navigation", "AsyncStorage", "Acceso a cámara", "Geolocalización", "Consumo de APIs REST", "Push notifications básicas", "Publicación en Expo Go"],
+        project: "App móvil de notas con login y sincronización con backend propio.",
+        resources: [{ text: "Documentación oficial de Expo", url: "https://docs.expo.dev" }]
+      },
+      {
+        number: 10, stage: 4, stageName: "Móvil y despliegue", title: "Despliegue y DevOps básico", duration: "4 semanas",
+        topics: ["Despliegue en Vercel y Railway", "Docker básico (Dockerfile, docker-compose)", "Variables de entorno seguras", "Configuración de dominio propio y HTTPS", "Monitoreo con UptimeRobot", "CI/CD con GitHub Actions"],
+        project: "Publicar el proyecto fullstack de la fase 8 en producción con dominio propio y monitoreo.",
+        resources: [
+          { text: "Documentación de Vercel", url: "https://vercel.com/docs" },
+          { text: "Curso de Docker para principiantes", url: "https://www.docker.com/" }
+        ]
+      },
+      {
+        number: 11, stage: 5, stageName: "IA y Claude", title: "Teoría de IA y machine learning", duration: "4 semanas",
+        topics: ["Álgebra lineal básica (vectores, matrices)", "Estadística descriptiva", "Redes neuronales (intuición y matemática básica)", "Tokens y embeddings", "Arquitectura transformer de forma simplificada", "Qué es un LLM y cómo se entrena"],
+        project: "Notebook de Jupyter explicando paso a paso cómo funciona un LLM con ejemplos de código.",
+        resources: [
+          { text: "Curso de Machine Learning de Andrew Ng (Coursera, auditable gratis)", url: "https://www.coursera.org/learn/machine-learning" },
+          { text: "Canal 3Blue1Brown", url: "https://www.youtube.com/@3blue1brown" }
+        ]
+      },
+      {
+        number: 12, stage: 5, stageName: "IA y Claude", title: "Prompt engineering con Claude", duration: "3 semanas",
+        topics: ["Prompts claros y específicos", "Few-shot examples", "Uso de XML tags", "Chain-of-thought reasoning", "System prompts", "Evaluación sistemática de prompts"],
+        project: "Biblioteca documentada con 20 prompts probados para distintas tareas profesionales.",
+        resources: [
+          { text: "Documentación oficial de Claude", url: "https://docs.claude.com" },
+          { text: "Anthropic Academy", url: "https://www.anthropic.com/learn" }
+        ]
+      },
+      {
+        number: 13, stage: 5, stageName: "IA y Claude", title: "Claude Code en VS Code", duration: "3 semanas",
+        topics: ["Instalación y configuración", "Flujo de trabajo agentic", "Slash commands", "MCP servers básicos", "Integración con terminal", "Mejores prácticas para programar con IA sin perder autonomía"],
+        project: "Refactorizar un proyecto viejo usando Claude Code y documentar el antes/después.",
+        resources: [{ text: "Documentación oficial de Claude Code", url: "https://docs.claude.com" }]
+      },
+      {
+        number: 14, stage: 5, stageName: "IA y Claude", title: "API de Claude e integración", duration: "4 semanas",
+        topics: ["Anthropic SDK en Python y JavaScript", "Tool use (function calling)", "Streaming", "Manejo de costos y conteo de tokens", "RAG (Retrieval Augmented Generation)", "Bases de datos vectoriales (Pinecone o Chroma)"],
+        project: "Chatbot con memoria persistente que responda preguntas sobre documentos PDF cargados por el usuario.",
+        resources: [
+          { text: "Documentación de la API de Anthropic", url: "https://docs.claude.com" },
+          { text: "Tutoriales de LangChain", url: "https://python.langchain.com/" }
+        ]
+      },
+      {
+        number: 15, stage: 5, stageName: "IA y Claude", title: "Agentes y proyecto integrador", duration: "4 semanas",
+        topics: ["Diseño de agentes", "Herramientas personalizadas", "Creación de un servidor MCP propio", "Evaluaciones automáticas", "Seguridad y guardrails", "Costos en producción"],
+        project: "Plataforma web y móvil completa con IA integrada (idea libre, debe combinar todo lo aprendido en las 14 fases anteriores).",
+        resources: [
+          { text: "Documentación de MCP", url: "https://modelcontextprotocol.io/" },
+          { text: "Repositorio de ejemplos de Anthropic en GitHub", url: "https://github.com/anthropics" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "ernesto-plan-progress";
+    const THEME_KEY = "ernesto-plan-theme";
+    const FILTER_KEY = "ernesto-plan-filter";
+
+    /* =========================================================
+       PERSISTENCIA
+       ========================================================= */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    function saveProgress(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    let progressState = loadProgress();
+
+    /* =========================================================
+       UTILIDADES DE ESTADO
+       ========================================================= */
+    function getPhaseState(num) {
+      const key = `phase-${num}`;
+      if (!progressState[key]) progressState[key] = { topics: {}, completed: false };
+      if (!progressState[key].topics) progressState[key].topics = {};
+      return progressState[key];
+    }
+
+    function phaseStatus(phase) {
+      const state = getPhaseState(phase.number);
+      const completed = phase.topics.filter((_, i) => state.topics[i]).length;
+      if (state.completed) return "completed";
+      if (completed === phase.topics.length && completed > 0) return "in-progress";
+      if (completed > 0) return "in-progress";
+      return "pending";
+    }
+
+    /* =========================================================
+       RENDER DE TARJETAS
+       ========================================================= */
+    function renderPhases() {
+      const container = document.getElementById("phases-container");
+      container.innerHTML = "";
+      PHASES.forEach(phase => container.appendChild(createPhaseCard(phase)));
+    }
+
+    function createPhaseCard(phase) {
+      const state = getPhaseState(phase.number);
+      const completed = phase.topics.filter((_, i) => state.topics[i]).length;
+      const total = phase.topics.length;
+      const allChecked = completed === total;
+      const phaseCompleted = state.completed === true;
+
+      let statusText, statusClass;
+      if (phaseCompleted) { statusText = "Completada"; statusClass = "completed"; }
+      else if (completed > 0) { statusText = "En progreso"; statusClass = "in-progress"; }
+      else { statusText = "Pendiente"; statusClass = "pending"; }
+
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      const card = document.createElement("article");
+      card.className = `phase-card ${phaseCompleted ? "completed" : ""}`;
+      card.dataset.stage = phase.stage;
+      card.dataset.phase = phase.number;
+      card.dataset.status = statusClass;
+
+      card.innerHTML = `
+        <header class="phase-header">
+          <div>
+            <div class="phase-eyebrow">
+              <span class="stage-badge">
+                <span class="stage-badge-dot" aria-hidden="true"></span>
+                Etapa ${phase.stage} · ${phase.stageName}
+              </span>
+              <span>Fase ${String(phase.number).padStart(2, "0")}</span>
+            </div>
+            <h3 class="phase-title">${phase.title}</h3>
+            <div class="phase-duration">Duración estimada: ${phase.duration}</div>
+          </div>
+          <span class="phase-status ${statusClass}" aria-label="Estado: ${statusText}">${statusText}</span>
+        </header>
+
+        <div class="phase-body">
+          <div class="phase-section">
+            <h4>Temas a estudiar</h4>
+            <ul class="topics-list" role="list">
+              ${phase.topics.map((topic, i) => `
+                <li class="topic-item">
+                  <input type="checkbox"
+                         id="topic-${phase.number}-${i}"
+                         data-phase="${phase.number}"
+                         data-topic="${i}"
+                         ${state.topics[i] ? "checked" : ""}>
+                  <label for="topic-${phase.number}-${i}">${topic}</label>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <div class="phase-section">
+            <h4>Proyecto práctico</h4>
+            <div class="info-block">${phase.project}</div>
+
+            <h4>Recursos recomendados</h4>
+            <ul class="resources-list">
+              ${phase.resources.map(r => `
+                <li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.text}</a></li>
+              `).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <footer class="phase-footer">
+          <div class="phase-progress-mini">
+            <div class="phase-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
+              <div class="phase-progress-fill" style="width: ${percent}%"></div>
+            </div>
+            <span class="phase-progress-text">${completed} / ${total} temas</span>
+          </div>
+          <button type="button"
+                  class="complete-phase-btn ${phaseCompleted ? "is-completed" : ""}"
+                  data-phase="${phase.number}"
+                  ${!allChecked && !phaseCompleted ? "disabled" : ""}>
+            ${phaseCompleted ? "✓ Fase completada" : "Marcar fase como completada"}
+          </button>
+        </footer>
+      `;
+      return card;
+    }
+
+    function updatePhaseCard(num) {
+      const phase = PHASES.find(p => p.number === num);
+      if (!phase) return;
+      const old = document.querySelector(`.phase-card[data-phase="${num}"]`);
+      if (!old) return;
+      const fresh = createPhaseCard(phase);
+      // Mantener visible si el filtro actual lo permite
+      old.replaceWith(fresh);
+    }
+
+    /* =========================================================
+       EVENTOS DE FASES
+       ========================================================= */
+    function attachPhaseListeners() {
+      const container = document.getElementById("phases-container");
+
+      container.addEventListener("change", (e) => {
+        if (e.target.type === "checkbox" && e.target.dataset.phase !== undefined) {
+          const num = parseInt(e.target.dataset.phase, 10);
+          const idx = parseInt(e.target.dataset.topic, 10);
+          const state = getPhaseState(num);
+          state.topics[idx] = e.target.checked;
+          if (!e.target.checked && state.completed) state.completed = false;
+          saveProgress(progressState);
+          updatePhaseCard(num);
+          updateGlobalProgress();
+          applyFilter();
+        }
+      });
+
+      container.addEventListener("click", (e) => {
+        const btn = e.target.closest(".complete-phase-btn");
+        if (!btn) return;
+        const num = parseInt(btn.dataset.phase, 10);
+        const state = getPhaseState(num);
+        state.completed = !state.completed;
+        saveProgress(progressState);
+        updatePhaseCard(num);
+        updateGlobalProgress();
+        applyFilter();
+      });
+    }
+
+    /* =========================================================
+       PROGRESO GLOBAL
+       ========================================================= */
+    function calculateGlobalProgress() {
+      let total = 0, done = 0;
+      PHASES.forEach(p => {
+        const s = getPhaseState(p.number);
+        total += p.topics.length;
+        p.topics.forEach((_, i) => { if (s.topics[i]) done++; });
+      });
+      return { percent: total === 0 ? 0 : Math.round((done / total) * 100), done, total };
+    }
+
+    function findCurrentStage() {
+      for (const p of PHASES) {
+        const s = getPhaseState(p.number);
+        const c = p.topics.filter((_, i) => s.topics[i]).length;
+        if (c < p.topics.length || !s.completed) {
+          return { number: p.stage, name: p.stageName };
+        }
+      }
+      const last = PHASES[PHASES.length - 1];
+      return { number: last.stage, name: last.stageName };
+    }
+
+    function updateGlobalProgress() {
+      const { percent, done, total } = calculateGlobalProgress();
+      document.getElementById("hero-percent").textContent = percent;
+      document.getElementById("summary-percent").textContent = percent;
+      document.getElementById("topbar-percent").textContent = percent;
+
+      document.getElementById("hero-progress-fill").style.width = percent + "%";
+      document.getElementById("topbar-progress-fill").style.width = percent + "%";
+      document.querySelector(".hero-progress-bar").setAttribute("aria-valuenow", percent);
+
+      const stage = findCurrentStage();
+      document.getElementById("current-stage-pill").textContent = `Etapa ${stage.number} · ${stage.name}`;
+      document.getElementById("completed-topics-text").textContent = `${done} de ${total} temas completados`;
+    }
+
+    /* =========================================================
+       FILTROS
+       ========================================================= */
+    let currentFilter = localStorage.getItem(FILTER_KEY) || "all";
+
+    function applyFilter() {
+      const cards = document.querySelectorAll(".phase-card");
+      let visible = 0;
+      cards.forEach(card => {
+        const status = card.dataset.status;
+        const show = currentFilter === "all" || status === currentFilter;
+        card.classList.toggle("hidden", !show);
+        if (show) visible++;
+      });
+      document.getElementById("filter-count").textContent = `${visible} ${visible === 1 ? "fase visible" : "fases visibles"}`;
+    }
+
+    function attachFilterListeners() {
+      const buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === currentFilter) btn.setAttribute("aria-pressed", "true");
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          localStorage.setItem(FILTER_KEY, currentFilter);
+          buttons.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          applyFilter();
+        });
+      });
+    }
+
+    /* =========================================================
+       TEMA CLARO / OSCURO
+       ========================================================= */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const text = document.getElementById("theme-toggle-text");
+      const iconPath = document.getElementById("theme-icon-path");
+      if (theme === "dark") {
+        text.textContent = "Claro";
+        // Icono sol
+        iconPath.setAttribute("d", "M8 4a4 4 0 100 8 4 4 0 000-8zM8 0a.5.5 0 01.5.5v1.5a.5.5 0 01-1 0V.5A.5.5 0 018 0zm0 13a.5.5 0 01.5.5V15a.5.5 0 01-1 0v-1.5A.5.5 0 018 13zM15 8a.5.5 0 01-.5.5H13a.5.5 0 010-1h1.5A.5.5 0 0115 8zM3 8a.5.5 0 01-.5.5H1A.5.5 0 011 7.5h1.5A.5.5 0 013 8zM12.95 3.05a.5.5 0 010 .7L11.89 4.81a.5.5 0 11-.7-.7l1.06-1.06a.5.5 0 01.7 0zM4.81 11.19a.5.5 0 010 .7L3.75 12.95a.5.5 0 11-.7-.7l1.06-1.06a.5.5 0 01.7 0zM12.95 12.95a.5.5 0 01-.7 0L11.19 11.89a.5.5 0 01.7-.7l1.06 1.06a.5.5 0 010 .7zM4.81 4.81a.5.5 0 01-.7 0L3.05 3.75a.5.5 0 01.7-.7l1.06 1.06a.5.5 0 010 .7z");
+      } else {
+        text.textContent = "Oscuro";
+        // Icono luna
+        iconPath.setAttribute("d", "M8 1a7 7 0 100 14A7 7 0 008 1zm0 1.5a5.5 5.5 0 010 11V2.5z");
+      }
+    }
+
+    function attachThemeToggle() {
+      const stored = localStorage.getItem(THEME_KEY) || "light";
+      applyTheme(stored);
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "dark" ? "light" : "dark";
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+    }
+
+    /* =========================================================
+       RESET CON CONFIRMACIÓN DE DOS PASOS
+       ========================================================= */
+    function attachResetButton() {
+      const btn1 = document.getElementById("reset-btn-1");
+      const step2 = document.getElementById("reset-step-2");
+      const confirmBtn = document.getElementById("reset-confirm");
+      const cancelBtn = document.getElementById("reset-cancel");
+
+      btn1.addEventListener("click", () => {
+        step2.classList.add("visible");
+        step2.setAttribute("aria-hidden", "false");
+        confirmBtn.focus();
+      });
+      cancelBtn.addEventListener("click", () => {
+        step2.classList.remove("visible");
+        step2.setAttribute("aria-hidden", "true");
+        btn1.focus();
+      });
+      confirmBtn.addEventListener("click", () => {
+        progressState = {};
+        saveProgress(progressState);
+        renderPhases();
+        updateGlobalProgress();
+        applyFilter();
+        step2.classList.remove("visible");
+        step2.setAttribute("aria-hidden", "true");
+        btn1.focus();
+      });
+    }
+
+    /* =========================================================
+       SCROLL: BORDE DEL TOPBAR + REVEAL ANIMATIONS
+       ========================================================= */
+    function attachScrollEffects() {
+      const topbar = document.getElementById("topbar");
+      window.addEventListener("scroll", () => {
+        topbar.classList.toggle("is-scrolled", window.scrollY > 8);
+      }, { passive: true });
+
+      // Reveal con IntersectionObserver — anima una sola vez
+      if ("IntersectionObserver" in window) {
+        const reveals = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -60px 0px", threshold: 0.05 });
+        reveals.forEach(el => observer.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+      }
+    }
+
+    /* =========================================================
+       INICIO
+       ========================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      attachThemeToggle();
+      renderPhases();
+      attachPhaseListeners();
+      attachFilterListeners();
+      attachResetButton();
+      updateGlobalProgress();
+      applyFilter();
+      attachScrollEffects();
+    });
+  </script>
+</body>
+</html>
